@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>🎉 Feliz Aniversário, Geovana! 🎉</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(to bottom, #cce0aa, #f7e8d0);
+            overflow-x: hidden;
+            color: #333;
+            padding-bottom: 50px;
+        }
+
+        h1 {
+            text-align:center;
+            font-size:2.5rem;
+            margin:40px 20px 20px 20px;
+            color:#a86d3a;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.1);} }
+
+        /* Capivara animada */
+        .capivara {
+            width:120px;
+            height:80px;
+            background-color:#bfa37f;
+            border-radius:50% 50% 40% 40%;
+            margin:20px auto;
+            animation:bounce 2s infinite ease-in-out;
+        }
+        @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-15px);} }
+
+        /* Mensagens */
+        .messages { display:flex; flex-direction:column; align-items:center; gap:15px; margin:30px 10px; }
+        .message {
+            background-color:#ffe8c4;
+            border:2px dashed #a86d3a;
+            border-radius:20px;
+            padding:15px;
+            width:90%;
+            max-width:500px;
+            text-align:center;
+            font-size:1rem;
+            animation:floatMessage 3s infinite alternate;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        @keyframes floatMessage { 0%{transform:translateY(0);} 100%{transform:translateY(-10px);} }
+
+        /* ===== SLIDER ===== */
+        .slider {
+            position: relative;
+            max-width: 600px;
+            margin: 40px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.2);
+        }
+        .slides img {
+            width: 100%;
+            display: none;
+        }
+        .slides img.active { display: block; transition: opacity 1s ease-in-out; }
+
+        /* Confetes */
+        .confetti { position:absolute; width:10px; height:10px; opacity:0.8; animation:fall linear infinite; border-radius:50%; }
+        @keyframes fall { 0%{transform:translateY(-10px) rotate(0deg);} 100%{transform:translateY(800px) rotate(360deg);} }
+
+        /* Balões */
+        .balloon { position:absolute; width:25px; height:35px; border-radius:50%; animation:floatUp linear infinite; }
+        @keyframes floatUp { 0%{transform:translateY(0);opacity:1;} 100%{transform:translateY(-800px);opacity:0;} }
+
+        footer { text-align:center; margin:50px 10px 20px 10px; font-size:1rem; color:#a86d3a; }
+
+        @media(max-width:600px){
+            h1 { font-size:2rem; }
+            .capivara { width:100px; height:65px; }
+            .message { font-size:0.9rem; padding:12px; }
+            .slider { max-width:90%; }
+        }
+    </style>
+</head>
+<body>
+    <h1>🎉 Feliz Aniversário, Geovana! 🎉</h1>
+
+    <div class="capivara"></div>
+
+    <!-- Mensagens carinhosas -->
+    <div class="messages">
+        <div class="message">Que seu dia seja tão alegre quanto você! 🐾</div>
+        <div class="message">Muita felicidade, risadas e abraços virtuais! 🎊</div>
+        <div class="message">Você merece todo amor e alegria do mundo! 💖</div>
+    </div>
+
+    <!-- Slider de fotos -->
+    <h2 style="text-align:center; margin-top:40px;">📸 Momentos especiais</h2>
+    <div class="slider">
+        <div class="slides">
+            <img src="imagens/IMG-20251106-WA0000.jpg" class="active" alt="Foto 1">
+            <img src="imagens/IMG-20251106-WA0001.jpg" alt="Foto 2">
+            <img src="imagens/IMG-20251106-WA0002.jpg" alt="Foto 3">
+            <img src="imagens/IMG-20251106-WA0003.jpg" alt="Foto 4">
+            <img src="imagens/IMG-20251106-WA0004.jpg" alt="Foto 5">
+            <img src="imagens/IMG-20251106-WA0005.jpg" alt="Foto 6">
+            <img src="imagens/IMG-20251106-WA0006.jpg" alt="Foto 7">
+            <img src="imagens/IMG-20251106-WA0008.jpg" alt="Foto 8">
+            <img src="imagens/IMG-20251106-WA0007.jpg" alt="Foto 9">
+            <img src="imagens/IMG-20251106-WA0009.jpg" alt="Foto 10">
+            <img src="imagens/IMG-20251106-WA0010.jpg" alt="Foto 11">
+            <img src="imagens/IMG-20251106-WA0011.jpg" alt="Foto 12">
+            <img src="imagens/IMG-20251106-WA0021.jpg" alt="Foto 13">
+        </div>
+    </div>
+
+    <footer>💖 Com muito carinho para você, Geovana! 💖</footer>
+
+    <script>
+        // ===== Confetes =====
+        for(let i=0;i<50;i++){
+            let c=document.createElement('div');
+            c.classList.add('confetti');
+            c.style.left=Math.random()*window.innerWidth+'px';
+            c.style.backgroundColor=`hsl(${Math.random()*360},100%,70%)`;
+            c.style.animationDuration=(2+Math.random()*3)+'s';
+            document.body.appendChild(c);
+        }
+
+        // ===== Balões =====
+        function createBalloon(){
+            let b=document.createElement('div');
+            b.classList.add('balloon');
+            b.style.left=Math.random()*window.innerWidth+'px';
+            b.style.backgroundColor=`hsl(${Math.random()*360},80%,60%)`;
+            b.style.animationDuration=(4+Math.random()*3)+'s';
+            document.body.appendChild(b);
+            setTimeout(()=>{b.remove();},7000);
+        }
+        setInterval(createBalloon,1000);
+
+        // ===== Slider automático =====
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slides img');
+
+        function showSlides(){
+            slides.forEach(s => s.classList.remove('active'));
+            slideIndex++;
+            if(slideIndex > slides.length) { slideIndex = 1; }
+            slides[slideIndex-1].classList.add('active');
+            setTimeout(showSlides, 3000); // muda a cada 3 segundos
+        }
+        showSlides();
+    </script>
+</body>
+</html>
